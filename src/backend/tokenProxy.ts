@@ -21,7 +21,7 @@ const attachToken = (applicationName: ApplicationName): RequestHandler => {
             req.headers[WONDERWALL_ID_TOKEN_HEADER] = '';
             next();
         } catch (error) {
-            logger.error(`Noe gikk galt ved setting av token (${req.method} - ${req.path})) - ${error}`);
+            logger.error(`Noe gikk galt ved setting av token (${req.method} - ${req.path})`);
             return res.status(401).send('En uventet feil oppstod. Ingen gyldig token');
         }
     };

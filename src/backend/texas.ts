@@ -16,7 +16,7 @@ export class TexasClient {
             }
             return response.json();
         } catch (error) {
-            logger.error(`Request mot ${url} feilet.`, error);
+            logger.error(`Request mot ${url} feilet.`);
             throw error;
         }
     }
@@ -46,15 +46,15 @@ export class TexasClient {
 
         try {
             const data = await this.postRequest(exchangeTokenUrl, requestBody);
-            logger.info('Hentet ut token fra Texas', data);
+            logger.info('Hentet ut token fra Texas');
             return {
                 access_token: data.access_token,
                 expires_in: data.expires_in,
                 token_type: data.token_type,
             };
         } catch (error) {
-            logger.error('Klarte ikke å bytte token mot Texas.', error);
-            throw new Error('Token exchange feilet', { cause: error });
+            logger.error('Klarte ikke å bytte token mot Texas.');
+            throw new Error('Token exchange feilet');
         }
     }
 }
