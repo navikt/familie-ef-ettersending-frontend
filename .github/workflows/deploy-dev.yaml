@@ -31,7 +31,7 @@ jobs:
         run: npm run lint
       - name: Bygg applikasjon
         run: npm run build
-      - uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # ratchet:nais/docker-build-push@v0
+      - uses: nais/docker-build-push@2cbd64fdee88210aa12d6e871b4672f036a55ee7 # ratchet:nais/docker-build-push@v0
         id: docker-push
         with:
           team: teamfamilie
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v4
-      - uses: nais/deploy/actions/deploy@366155d39100be89109902c3c86e9559320240c0 # ratchet:nais/deploy/actions/deploy@v2
+      - uses: nais/deploy/actions/deploy@c9daf8cb60fe658773964ad6d548d92d441705c7 # ratchet:nais/deploy/actions/deploy@v2
         env:
           CLUSTER: dev-gcp
           RESOURCE: .nais/app-dev.yaml
